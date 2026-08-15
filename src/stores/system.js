@@ -78,7 +78,7 @@ export const useSystemStore = defineStore('system', () => {
   // 加载预定义系统
   async function loadDefaultSystems() {
     try {
-      const response = await fetch('/data/systems.json')
+      const response = await fetch(import.meta.env.BASE_URL + 'data/systems.json')
       const data = await response.json()
       // 为每个系统添加 isCustom: false
       defaultSystems.value = (data.systems || []).map(s => ({
